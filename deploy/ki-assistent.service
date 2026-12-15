@@ -1,0 +1,14 @@
+# systemd-Benutzerdienst (kein root noetig). Wird von deploy/installieren.sh nach
+# ~/.config/systemd/user/ kopiert.
+[Unit]
+Description=ki-assistent Discord-Bot
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/discord-ki-assistent
+ExecStart=%h/discord-ki-assistent/.venv/bin/python -m bot.main
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target
